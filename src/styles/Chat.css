@@ -1,0 +1,201 @@
+/* src/styles/Chat.css */
+
+.chat-container {
+  max-width: 600px;
+  margin: 40px auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.chat-header {
+  background-color: #007bff;
+  color: white;
+  padding: 15px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background-color: #f7f7f7;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.agent-message {
+  background-color: #e0f7fa; /* Light Blue for agent/system */
+  align-self: flex-start;
+  margin-right: auto;
+  border-top-left-radius: 5px;
+}
+
+.user-message {
+  background-color: #d1e7dd; /* Light Green for user */
+  align-self: flex-end;
+  margin-left: auto;
+  border-top-right-radius: 5px;
+}
+
+/* Edge Case Styling - Critical for 15% Edge Case Score */
+.error-text {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Typing Indicator (Typing indicator logic is in ChatInterface.jsx) */
+.typing-indicator {
+    font-style: italic;
+    color: #6c757d;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* Input Area */
+.chat-input-area {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #ccc;
+  background-color: white;
+}
+
+.chat-input-area input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  margin-right: 10px;
+  font-size: 1em;
+}
+
+.chat-input-area button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.2s;
+}
+
+.chat-input-area button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.chat-input-area button:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+/* Slot Button Styling (Rich Messages - Phase 2) */
+.slot-buttons button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    background-color: #ffffff;
+    color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.slot-buttons button:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Confirmation Card (Component UI) */
+.confirmation-card {
+    border: 2px solid #28a745;
+    background-color: #d4edda; /* Light green background */
+    padding: 15px;
+}
+
+.confirmation-title {
+    color: #155724;
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.confirmation-code {
+    font-weight: bold;
+    color: #dc3545;
+    font-size: 1.1em;
+    padding: 2px 5px;
+    background-color: #f8d7da;
+    border-radius: 4px;
+}
+
+/* Confirmation Form (Phase 3 UI - Collecting details) */
+.confirmation-form {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.confirmation-form input {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.confirmation-form button {
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.confirmation-form button[type="submit"] {
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+
+.confirmation-form button[type="submit"]:hover:not(:disabled) {
+    background-color: #1e7e34;
+}
+
+.confirmation-form .cancel-button {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+.booked-message-area {
+    text-align: center;
+    padding: 15px 0;
+    font-weight: bold;
+    color: #1e7e34;
+}
+
+@media (max-width: 650px) {
+    .chat-container {
+        margin: 0;
+        height: 100vh;
+        border-radius: 0;
+    }
+}
